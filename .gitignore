@@ -1,0 +1,15 @@
+node_modules
+dist
+.ssr
+.sites-runtime
+.playwright
+test-results
+playwright-report
+audit-results
+coverage
+.env*
+!.env.example
+*.local
+*.log
+.DS_Store
+.vercel
