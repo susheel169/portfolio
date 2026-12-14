@@ -1,0 +1,193 @@
+.terminal {
+  width: min(850px, 90vw);
+  height: min(610px, 83dvh);
+  min-width: min(520px, 92vw);
+  min-height: min(350px, 80dvh);
+  max-width: 95vw;
+  max-height: 95dvh;
+  resize: both;
+  overflow: hidden;
+  font: 400 0.94rem/1.65 var(--mono);
+}
+.terminal[open] {
+  display: flex;
+  flex-direction: column;
+}
+.terminal.max {
+  width: 95vw !important;
+  height: 93dvh !important;
+}
+.terminal .dialog-bar {
+  font: 400 0.875rem var(--mono);
+  gap: 6px;
+}
+.terminal .dialog-bar > svg {
+  margin-right: 6px;
+  color: var(--ice);
+}
+.terminal .dialog-bar span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.terminal .dialog-bar b {
+  color: var(--mute);
+  font-weight: 400;
+}
+.console {
+  padding: 26px 28px;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  background: var(--ground);
+  overflow-wrap: anywhere;
+}
+.console:focus-visible {
+  outline-offset: -3px;
+}
+.console pre {
+  font: inherit;
+  white-space: pre-wrap;
+  color: var(--body);
+  overflow-wrap: anywhere;
+}
+.terminal .error pre {
+  color: #ff9787;
+}
+[data-theme='light'] .terminal .error pre {
+  color: #9a2823;
+}
+.welcome,
+.fetch {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+.welcome strong {
+  font-weight: 570;
+}
+.welcome p {
+  font-size: 0.875rem;
+}
+.console b,
+.terminal label {
+  font-weight: 520;
+  color: var(--ice);
+}
+.console .notice {
+  font-size: 0.8rem;
+  color: var(--mute);
+  margin-top: 14px;
+}
+.fetch .mark {
+  width: 105px;
+  height: auto;
+}
+.fetch pre {
+  font-size: 0.875rem;
+}
+.entry {
+  margin-top: 22px;
+}
+.entry a {
+  display: inline-block;
+  margin-right: 20px;
+  margin-top: 5px;
+}
+.command {
+  margin-bottom: 6px;
+}
+.terminal form {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 16px 8px 28px;
+  border-top: 1px solid var(--line);
+}
+.terminal label {
+  max-width: 40%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  direction: rtl;
+  unicode-bidi: plaintext;
+}
+.terminal input {
+  font: inherit;
+  font-size: 1rem;
+  background: transparent;
+  border: 0;
+  flex: 1;
+  min-width: 0;
+  outline: none;
+  caret-color: var(--ice);
+}
+.terminal input::placeholder {
+  color: var(--mute);
+}
+.terminal form:focus-within {
+  border-color: var(--ice);
+}
+.quick {
+  display: flex;
+  gap: 4px;
+  border-top: 1px solid var(--line);
+  padding: 1px 17px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.quick button {
+  font-size: 0.82rem;
+  color: var(--body);
+  min-height: 44px;
+  padding: 0 10px;
+}
+.suggest {
+  padding: 8px 24px;
+  font-size: 0.875rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 18dvh;
+  overflow: auto;
+}
+@media (max-width: 650px) {
+  .terminal {
+    width: 96vw;
+    height: 91dvh;
+    margin: auto;
+    resize: none;
+    font-size: 0.82rem;
+  }
+  .terminal .fit,
+  .welcome .mark,
+  .fetch .mark {
+    display: none;
+  }
+  .terminal .dialog-bar {
+    padding: 4px 8px 4px 16px;
+  }
+  .console {
+    padding: 21px 16px;
+  }
+  .welcome p {
+    margin-top: 7px;
+  }
+  .terminal form {
+    padding: 5px 8px 5px 14px;
+    gap: 8px;
+  }
+  .terminal label {
+    max-width: 29%;
+  }
+  .quick {
+    padding: 0 4px;
+    justify-content: space-around;
+  }
+  .quick button {
+    padding: 0 3px;
+    font-size: 0.775rem;
+  }
+}

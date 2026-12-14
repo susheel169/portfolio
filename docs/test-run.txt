@@ -1,0 +1,120 @@
+Local GitHub Pages production verification · 14 December 2026
+Local paths shortened and terminal environment notices omitted.
+
+> susheel-portfolio@1.0.0 lint
+> eslint src tests scripts --max-warnings=0
+
+> susheel-portfolio@1.0.0 test
+> vitest run
+
+ RUN  v4.1.12 Susheel-Portfolio-Pages
+
+ Test Files  1 passed (1)
+      Tests  46 passed (46)
+   Start at  14:55:00
+   Duration  309ms (transform 82ms, setup 0ms, import 106ms, tests 61ms, environment 0ms)
+
+> susheel-portfolio@1.0.0 build
+> npm run typecheck && vite build && vite build --ssr src/render.tsx --outDir .ssr && node scripts/generate.mjs
+
+> susheel-portfolio@1.0.0 typecheck
+> tsc --noEmit
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 1595 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                            0.65 kB │ gzip:  0.36 kB
+dist/assets/geist-mono-latin-wght-normal-XN7g48iV.woff2   23.12 kB
+dist/assets/geist-latin-wght-normal-BgDaEnEv.woff2        29.40 kB
+dist/assets/Palette-CVp2YeBo.css                           0.92 kB │ gzip:  0.48 kB
+dist/assets/Terminal-dcSWC8pj.css                          2.58 kB │ gzip:  0.98 kB
+dist/assets/Lab-CzmP6j9m.css                               4.00 kB │ gzip:  1.38 kB
+dist/assets/index-BD5d0Gkt.css                            22.02 kB │ gzip:  6.58 kB
+dist/assets/corner-down-left-DOby1lOx.js                   0.18 kB │ gzip:  0.18 kB
+dist/assets/download-Bbu1B3NI.js                           0.25 kB │ gzip:  0.21 kB
+dist/assets/play--KVg-kua.js                               0.28 kB │ gzip:  0.20 kB
+dist/assets/file-text-D-j1FChj.js                          0.32 kB │ gzip:  0.21 kB
+dist/assets/Missing-BHdqh_e1.js                            0.70 kB │ gzip:  0.38 kB
+dist/assets/Credentials-DyTDEsmQ.js                        1.96 kB │ gzip:  0.94 kB
+dist/assets/credentials-7b2Hft2K.js                        2.13 kB │ gzip:  0.95 kB
+dist/assets/About-D2ZF7_Bg.js                              2.92 kB │ gzip:  1.05 kB
+dist/assets/Resume-DC3ih8vm.js                             2.96 kB │ gzip:  1.18 kB
+dist/assets/Palette-BLvGbe_u.js                            4.19 kB │ gzip:  2.10 kB
+dist/assets/core-C_qSVZ9B.js                               8.37 kB │ gzip:  4.03 kB
+dist/assets/Case-DaJ7dGMX.js                               8.97 kB │ gzip:  3.97 kB
+dist/assets/Home-BE7UZZPQ.js                               8.99 kB │ gzip:  3.47 kB
+dist/assets/Lab-C7pISFTB.js                                9.57 kB │ gzip:  3.94 kB
+dist/assets/Terminal-DpSziEos.js                          13.17 kB │ gzip:  5.56 kB
+dist/assets/index-BiPqZGPr.js                            238.99 kB │ gzip: 76.67 kB
+
+✓ built in 311ms
+vite v8.4.1 building ssr environment for production...
+transforming...
+✓ 32 modules transformed.
+rendering chunks...
+computing gzip size...
+.ssr/assets/Missing-C0sZ89CK.js       1.05 kB │ gzip: 0.47 kB
+.ssr/assets/credentials-BtNT_qz7.js   2.63 kB │ gzip: 1.04 kB
+.ssr/assets/Credentials-DSb9npy3.js   2.73 kB │ gzip: 1.01 kB
+.ssr/assets/Resume-BK3hF615.js        4.36 kB │ gzip: 1.28 kB
+.ssr/assets/About-ClW8m1T8.js         4.41 kB │ gzip: 1.28 kB
+.ssr/assets/Palette-CyS6Qe92.js       5.45 kB │ gzip: 2.22 kB
+.ssr/assets/Case-C4W6krhk.js         10.78 kB │ gzip: 4.22 kB
+.ssr/assets/Home-BqRYlFG8.js         11.84 kB │ gzip: 3.50 kB
+.ssr/assets/core-CB-Kd_17.js         12.05 kB │ gzip: 4.73 kB
+.ssr/assets/Lab-VLrQKv2m.js          15.39 kB │ gzip: 4.83 kB
+.ssr/render.js                       19.45 kB │ gzip: 6.81 kB
+.ssr/assets/Terminal-C6yrL2In.js     19.59 kB │ gzip: 6.61 kB
+
+✓ built in 83ms
+Generated 8 route documents for https://susheel169.github.io/portfolio/
+
+> susheel-portfolio@1.0.0 verify:pages
+> node scripts/verify-pages.mjs
+
+Pages verified: 7 routes, custom 404, 47 local targets, 38 public files and all metadata.
+
+> susheel-portfolio@1.0.0 test:e2e
+> playwright test
+
+Running 35 tests using 1 worker
+
+  ✓   1 tests/site.spec.ts:51:3 › direct HTML, clean console and axe / (1.9s)
+  ✓   2 tests/site.spec.ts:51:3 › direct HTML, clean console and axe /about (1.5s)
+  ✓   3 tests/site.spec.ts:51:3 › direct HTML, clean console and axe /work/skillion (1.6s)
+  ✓   4 tests/site.spec.ts:51:3 › direct HTML, clean console and axe /work/scamshield (1.4s)
+  ✓   5 tests/site.spec.ts:51:3 › direct HTML, clean console and axe /resume (1.2s)
+  ✓   6 tests/site.spec.ts:51:3 › direct HTML, clean console and axe /credentials (1.3s)
+  ✓   7 tests/site.spec.ts:51:3 › direct HTML, clean console and axe /lab (2.4s)
+  ✓   8 tests/site.spec.ts:51:3 › direct HTML, clean console and axe /lab#cache (1.4s)
+  ✓   9 tests/site.spec.ts:51:3 › direct HTML, clean console and axe /404 (1.4s)
+  ✓  10 tests/site.spec.ts:76:1 › case studies, screenshot, focus and back navigation (2.6s)
+  ✓  11 tests/site.spec.ts:93:1 › theme, external targets, clipboard and contact (3.0s)
+  ✓  12 tests/site.spec.ts:113:1 › palette, fuzzy navigation, dismissal, appearance (3.5s)
+  ✓  13 tests/site.spec.ts:136:1 › shell, session, commands, tab and history (4.5s)
+  ✓  14 tests/site.spec.ts:180:1 › Lab path controls, walls, keyboard and cache policy (1.6s)
+  ✓  15 tests/site.spec.ts:211:1 › résumé download and credentials privacy excerpts (1.8s)
+  ✓  16 tests/site.spec.ts:226:1 › small navigation, touch terminal and escape (2.2s)
+  ✓  17 tests/site.spec.ts:240:1 › reduced motion, graphics, keyboard and lazy chunks (1.9s)
+  ✓  18 tests/site.spec.ts:256:1 › missing route and WebGL fallback (1.1s)
+  ✓  19 tests/site.spec.ts:268:1 › static HTML works without JavaScript (480ms)
+  ✓  20 tests/site.spec.ts:288:3 › responsive routes at 360 (1.2s)
+  ✓  21 tests/site.spec.ts:288:3 › responsive routes at 390 (1.7s)
+  ✓  22 tests/site.spec.ts:288:3 › responsive routes at 768 (1.5s)
+  ✓  23 tests/site.spec.ts:288:3 › responsive routes at 1024 (1.9s)
+  ✓  24 tests/site.spec.ts:288:3 › responsive routes at 1366 (1.7s)
+  ✓  25 tests/site.spec.ts:288:3 › responsive routes at 1440 (1.7s)
+  ✓  26 tests/site.spec.ts:288:3 › responsive routes at 1920 (2.5s)
+  ✓  27 tests/site.spec.ts:317:1 › all public images, PDF, metadata and internal routes exist (229ms)
+  ✓  28 tests/site.spec.ts:339:1 › small grid, touch targets and mobile contrast (2.7s)
+  ✓  29 tests/site.spec.ts:350:1 › rendering starts only on interaction and pauses on demand (4.1s)
+  ✓  30 tests/site.spec.ts:368:1 › palette opens shell, supports keyboard focus cycle and restores focus (2.3s)
+  ✓  31 tests/site.spec.ts:383:1 › official PDF bytes from résumé, palette and terminal (3.1s)
+  ✓  32 tests/site.spec.ts:415:1 › internship search, online résumé, education and external destinations (3.1s)
+  ✓  33 tests/site.spec.ts:464:1 › Windows, Linux and Mac shortcut hints and terminal bindings (5.6s)
+  ✓  34 tests/site.spec.ts:490:1 › touch rotation changes the core and a motion preference change stops playback (2.7s)
+  ✓  35 tests/site.spec.ts:524:1 › Pages routes survive a direct visit, refresh and terminal navigation (4.6s)
+
+  35 passed (1.3m)

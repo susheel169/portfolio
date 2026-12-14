@@ -1,49 +1,69 @@
-# Gottipalli Susheel Kumar · Developer portfolio
+# Gottipalli Susheel Kumar · Portfolio on GitHub Pages
 
-The ZIP contains the complete React, TypeScript and Vite source, tests, local fonts, the downloadable résumé, project screenshots, credential excerpts, deployment configuration and the production output in `dist`. You can preview the existing release immediately after installing the locked dependencies.
+**Public address** [susheel169.github.io/portfolio/](https://susheel169.github.io/portfolio/)  
+**Repository** [susheel169/portfolio](https://github.com/susheel169/portfolio) · branch `main`
 
-This edition keeps the SK design and both Developer Lab experiments. The Computational Core replaces the earlier sculpture. The three featured internships are ServiceNow System Administrator, Java Full Stack Developer and Salesforce Developer. The original 15 credential previews remain in the archive. See [the change summary](docs/CHANGES.md) and [verification results](docs/VERIFICATION.md).
+The project contains the complete source, the original public assets, the official résumé, the developer terminal, both Lab experiments, both case studies and all 15 credential previews. The downloadable PDF contains the owner’s phone number. Anyone with access to the site or public repository can read it.
 
-**Before publishing** the supplied official PDF contains a phone number. Anyone who opens or downloads that PDF can read it. The number is omitted from the HTML, structured data and terminal output.
+## Replace the current site on Windows 11
 
-## Windows 11 quick start
+Use Git for Windows, PowerShell and a GitHub account with permission to push workflows. The public URL stays the same. A fresh clone prevents unrelated files and private local changes from entering the commit.
 
-Install [Node.js 24 LTS](https://nodejs.org/) with npm. No Python, database, Docker, environment file, hosting account or API key is needed. The first `npm ci` needs internet access.
-
-Save **Susheel-Portfolio-Final.zip** in Downloads. Open PowerShell and run the commands below. Choose a new destination if Susheel-Final-Release already exists.
+1. In [Settings → Pages](https://github.com/susheel169/portfolio/settings/pages), open **Build and deployment** and set **Source** to **GitHub Actions**. Keep the repository name and custom domain setting unchanged. Keep Actions enabled.
+2. Save the original ZIP as **Susheel-Portfolio-Pages.zip** in Downloads. Keep the filename and the folder inside the archive unchanged. If Windows added a suffix, rename the ZIP first.
+3. Open a new PowerShell window. Paste the complete block below. It clones the current history without checking out the old files, saves the old tip on a local branch, extracts into the new clone and stages the replacement. Your old working folder stays untouched. No push occurs in this step.
 
 ```powershell
-Set-Location "$HOME\Downloads"
-Expand-Archive -LiteralPath ".\Susheel-Portfolio-Final.zip" -DestinationPath ".\Susheel-Final-Release"
-Set-Location ".\Susheel-Final-Release\Susheel-Portfolio-Final"
-node --version
-npm.cmd --version
-npm.cmd ci
+& {
+    $ErrorActionPreference = 'Stop'
+    $zip = (Resolve-Path "$HOME\Downloads\Susheel-Portfolio-Pages.zip").Path
+    $dest = Join-Path $HOME ("Portfolio-" + [guid]::NewGuid().ToString('N'))
+    $repo = Join-Path $dest 'Susheel-Portfolio-Pages'
+    git clone --no-checkout --branch main https://github.com/susheel169/portfolio.git "$repo"
+    if ($LASTEXITCODE) { throw 'Clone failed.' }
+    git -C "$repo" branch backup-before-pages HEAD
+    if ($LASTEXITCODE) { throw 'Backup failed.' }
+    Expand-Archive -LiteralPath $zip -DestinationPath $dest
+    Set-Location -LiteralPath $repo
+    git add -A
+    if ($LASTEXITCODE) { throw 'Staging failed.' }
+    git ls-files --error-unmatch .github/workflows/pages.yml src/paths.ts scripts/generate.mjs public/Susheel-Kumar-Gottipalli.pdf
+    if ($LASTEXITCODE) { throw 'Incomplete extraction. Do not push.' }
+    git --no-pager diff --cached --stat
+}
+```
+
+4. Stop if there is an error. Otherwise check the staged changes. The list should include the workflow, scripts, src, tests and public assets. The bundled dist directory is ignored by Git. Run `Get-Location` to see where the fresh clone lives. Keep this window open.
+5. Optionally preview the packaged site with `npm.cmd ci` followed by `npm.cmd run preview` using Node 24. Visit [the preview](http://localhost:4173/portfolio/). Press Ctrl+C to stop it.
+6. In that same PowerShell window, publish with a regular commit and push.
+
+```powershell
+git commit -m "Deploy the updated portfolio on GitHub Pages"
+if ($LASTEXITCODE -eq 0) { git push origin main }
+```
+
+7. Sign in when Git prompts. Watch [Actions](https://github.com/susheel169/portfolio/actions) for **Deploy portfolio to GitHub Pages**. Check that both jobs finish successfully. Open the public URL in a private window. Directly refresh [the Skillion case](https://susheel169.github.io/portfolio/work/skillion/), [the online résumé](https://susheel169.github.io/portfolio/resume/) and [the Lab cache tab](https://susheel169.github.io/portfolio/lab/#cache). Test the PDF and a certificate preview.
+
+If Git rejects a push because main changed, fetch and review the intervening changes. Avoid force pushing. If branch protection requires a pull request, push the commit to a new branch with `git push origin HEAD:portfolio-pages-update` and open a pull request into main. A merge to main triggers deployment.
+
+## How publishing works
+
+- Vite builds for `/portfolio/`. `src/paths.ts` translates between the public URL and the original application routes. The terminal’s virtual file system stays independent.
+- `scripts/generate.mjs` writes directory indexes for seven public pages and a top-level custom 404. Native page links and fragments still work. The URLs in metadata, JSON-LD, social previews and the sitemap use the public origin. The project-level robots.txt points to the sitemap. Site-wide crawler rules are controlled at the root of the host.
+- `.github/workflows/pages.yml` runs on pushes to main and manual runs from main. Node 24 installs locked dependencies, checks lint and unit tests, builds and runs `verify:pages`. Only dist is uploaded. GitHub handles the deploy through its Pages environment. No personal token, additional branch, build secrets or separate hosting service is required.
+- To redeploy, select the workflow in Actions and use **Run workflow** on main. To undo this commit later, use `git revert <deployment-commit-id>` after reviewing subsequent changes. If reverting removes the workflow, restore the previous Pages source and branch settings too. The local branch backup-before-pages keeps the original commit. Previously missing files will still be missing on that branch.
+
+## Local development and tests
+
+Open the folder containing package.json in VS Code. Install dependencies with `npm.cmd ci`. Use `npm.cmd run dev` and open [the development site](http://localhost:5173/portfolio/). When Vite selects a different port, use the address it prints. For production checks, run the following.
+
+```powershell
+npm.cmd run build
+npm.cmd run verify:pages
 npm.cmd run preview
 ```
 
-Open [http://localhost:4173](http://localhost:4173) or the Local URL printed by Vite. Stop the server with Ctrl+C. Using the .cmd launchers works when PowerShell blocks npm.ps1. Open the site through the server so routes and assets resolve correctly.
-
-For later preview sessions, use these two commands.
-
-```powershell
-Set-Location "$HOME\Downloads\Susheel-Final-Release\Susheel-Portfolio-Final"
-npm.cmd run preview
-```
-
-### Open in VS Code
-
-Choose **File → Open Folder** and select the extracted Susheel-Portfolio-Final folder containing package.json. Open **Terminal → New Terminal**. Run `npm.cmd ci` if this is the first time using that folder. You can use `npm.cmd run preview` for the packaged version or stop it with Ctrl+C and use development mode below.
-
-### Edit the source
-
-Run the following from the directory containing package.json. The development server normally uses [http://localhost:5173](http://localhost:5173).
-
-```powershell
-npm.cmd run dev
-```
-
-Preview serves the saved output in `dist`. Development mode shows source edits immediately. You only need a new production build after changes or when preparing a deployment with a different public origin.
+Visit [the production preview](http://localhost:4173/portfolio/). Stop it with Ctrl+C. For the full browser suite install Chromium once using `npx.cmd playwright install chromium` and run `npm.cmd run check`. The optional `npm.cmd run audit:site` targets the prefixed homepage. See [verification](docs/VERIFICATION.md) and [maintenance](docs/GUIDE.md).
 
 ## Explore the site
 
@@ -57,64 +77,3 @@ Preview serves the saved output in `dist`. Development mode shows source edits i
 | Developer Lab | Run A* and BFS against the same obstacles. In Cache lab, advance one request to compare LRU and FIFO. |
 | Résumé and contact | Read, print or download the résumé. Copy the email address or open the direct contact links. |
 
-## Tests and production commands
-
-Run the following from the extracted project directory. The Chromium download is only needed for browser tests, Lighthouse and optional media tools. Close an earlier test process if ports 4290, 4291 or 4292 are occupied.
-
-```powershell
-npx.cmd playwright install chromium
-npm.cmd run typecheck
-npm.cmd run lint
-npm.cmd test
-npm.cmd run test:e2e
-npm.cmd run audit:site
-```
-
-These commands check the included source and production output. The browser tests start and stop their own preview. Lighthouse writes fresh reports under `audit-results`. To regenerate production files after editing, use `npm.cmd run build`. For one complete check including that build, use `npm.cmd run check`. A build refreshes `dist` and the temporary `.ssr` directory.
-
-[Verification and limits](docs/VERIFICATION.md) records the tests that actually ran. [Maintenance guide](docs/GUIDE.md) covers content editing, screenshots, credentials, PDF replacement, the terminal and the Lab.
-
-## Publish to your own GitHub repository
-
-Install [Git for Windows](https://git-scm.com/download/win). On GitHub, create a separate empty repository named **susheel-portfolio** under the intended account. Leave the initialization options unchecked. The commands below assume the GitHub account susheel169 and a freshly extracted directory. Check the remote name and staged list before you push.
-
-```powershell
-git --version
-git init -b main
-git add .
-git status --short
-git commit -m "Add Susheel's developer portfolio"
-git remote add origin https://github.com/susheel169/susheel-portfolio.git
-git remote -v
-git push -u origin main
-```
-
-If you chose another repository name or account, use its actual HTTPS remote. Use Git Credential Manager for sign-in. The included ignore file excludes dependencies, generated output, test artifacts and private environment files. Keep the lockfile under version control.
-
-## Deploy on Vercel
-
-1. Import the new repository in your Vercel dashboard. Choose the directory containing package.json as the project root.
-2. Use the Vite preset, Node.js 24, install command `npm ci`, build command `npm run build` and output directory `dist`. The supplied vercel.json configures clean URLs, headers and asset caching.
-3. The build reads `SITE_URL` first, then `VERCEL_PROJECT_PRODUCTION_URL`. For a custom domain, set SITE_URL to the full HTTPS origin without a subdirectory. Also set it explicitly if system variables are disabled. The bundled preview uses localhost for its canonical URLs. Let the host generate the production pages with the public origin.
-4. After deployment, refresh /work/skillion, /work/scamshield, /resume, /credentials and /lab#cache directly. Check the résumé, screenshot zoom, copy button and a missing path. Confirm the sitemap, robots file, canonical links and Open Graph image use your public domain.
-5. Push later changes to the connected branch. Update the origin and redeploy if you change domains.
-
-Each route gets its own HTML file. Keep clean URLs enabled and avoid a catch-all rewrite to the homepage. The site expects the root of a host. For a manual production build, enter your real origin at the prompt.
-
-```powershell
-$env:SITE_URL = Read-Host "Public HTTPS origin"
-npm.cmd run build
-Remove-Item Env:SITE_URL
-```
-
-Reference links include [Vercel configuration](https://vercel.com/docs/project-configuration/vercel-json), [system variables](https://vercel.com/docs/environment-variables/system-environment-variables) and [Vite on Vercel](https://vercel.com/docs/frameworks/frontend/vite).
-
-## Troubleshooting
-
-- If npm cannot find package.json, change to the inner Susheel-Portfolio-Final directory. Reinstall with `npm.cmd ci` after moving between operating systems.
-- If Chromium is missing, run `npx.cmd playwright install chromium`. An existing compatible Chromium can also be selected with the optional `CHROME_PATH` environment variable.
-- Clipboard access can require HTTPS or localhost and browser permission. The email remains visible for manual copying.
-- If WebGL 2 is unavailable, the still image and mesh preview remain usable. The renderer can reduce resolution or pause continuous motion on slower hardware.
-- To preview a new edit, use development mode or refresh the production output with the build command.
-
-The SK lettering and Computational Core are original portfolio artwork. Geist and Geist Mono use the supplied SIL Open Font Licenses. React, React DOM, Scheduler and Lucide notices are in public. No third-party analytics, email service, login or external fonts are used.

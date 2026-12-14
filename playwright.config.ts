@@ -20,7 +20,7 @@ export default defineConfig({
   },
   webServer: {
     command: 'npm run preview -- --host 127.0.0.1 --port 4290 --strictPort',
-    url: baseURL,
+    url: baseURL + '/portfolio/',
     reuseExistingServer: false,
   },
 })
